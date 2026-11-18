@@ -72,7 +72,12 @@ took effect once the layout was picked again in the keyboard settings.
 
 ## Things to know
 
-- The app must stay installed; the layout lives inside it.
+- The app must stay installed and enabled; the layout lives inside it.
+- Turn off Boox's Freeze for "Caps to Esc" (in the Freeze settings). Freeze
+  disables idle apps, and while the app is disabled Android deletes the saved
+  layout choice, so it was lost on every reboot. To check from adb:
+  `adb shell pm list packages -d | grep capsesc` prints nothing when the app is
+  enabled.
 - The layout choice is stored per keyboard. Re-pairing or a firmware update
   may require picking it again.
 - Caps Lock is no longer available on a keyboard using this layout.
