@@ -3,4 +3,7 @@
     <keyboard-layout android:name="capsesc_us"
         android:label="English (US), Caps Lock = Esc, Cmd = Alt"
         android:keyboardLayout="@raw/capsesc_us" />
+    <keyboard-layout android:name="side_buttons"
+        android:label="Side buttons = Page Up/Down"
+        android:keyboardLayout="@raw/side_buttons" />
 </keyboard-layouts>

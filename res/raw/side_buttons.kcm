@@ -1,0 +1,8 @@
+# Overlay for the built-in side buttons (the gpio-keys device), which the
+# system reports as volume keys. The settings UI does not list this device,
+# so the layout is assigned over adb with tools/setlayout.sh.
+type OVERLAY
+
+# KEY_VOLUMEUP (115) -> Page Up, KEY_VOLUMEDOWN (114) -> Page Down.
+map key 115 PAGE_UP
+map key 114 PAGE_DOWN

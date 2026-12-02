@@ -71,11 +71,6 @@ public class MainActivity extends Activity {
 
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         int code = e.getKeyCode();
-        if (code == KeyEvent.KEYCODE_BACK || code == KeyEvent.KEYCODE_HOME
-                || code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN
-                || code == KeyEvent.KEYCODE_PAGE_UP || code == KeyEvent.KEYCODE_PAGE_DOWN) {
-            return super.dispatchKeyEvent(e);
-        }
         if (e.getAction() == KeyEvent.ACTION_DOWN) {
             InputDevice d = e.getDevice();
             String dev = d == null ? "unknown device"
@@ -85,6 +80,12 @@ public class MainActivity extends Activity {
                     + "scancode " + e.getScanCode() + "\n"
                     + "Caps Lock state: " + (e.isCapsLockOn() ? "ON" : "off") + "\n"
                     + dev);
+        }
+        // Show system keys too, but let them keep working.
+        if (code == KeyEvent.KEYCODE_BACK || code == KeyEvent.KEYCODE_HOME
+                || code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN
+                || code == KeyEvent.KEYCODE_PAGE_UP || code == KeyEvent.KEYCODE_PAGE_DOWN) {
+            return super.dispatchKeyEvent(e);
         }
         return true; // consume, so Esc does not fall back to Back and close this screen
     }
